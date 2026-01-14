@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Montage Tool | 蒙太奇圖片產生器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Photo Montage Tool</h1>
+            <p>蒙太奇圖片產生器</p>
+        </header>
+
+        <main>
+            <div class="controls-section">
+                <!-- Main Image Input -->
+                <div class="input-group">
+                    <label for="mainImageInput" class="custom-file-upload">
+                        <span class="icon">🖼️</span>
+                        <span class="text">選擇主要圖片 (1張)</span>
+                    </label>
+                    <input type="file" id="mainImageInput" accept="image/*">
+                    <div id="mainImagePreview" class="preview-thumb"></div>
+                </div>
+
+                <!-- Tile Images Input -->
+                <div class="input-group">
+                    <label for="tileImagesInput" class="custom-file-upload">
+                        <span class="icon">📸</span>
+                        <span class="text">選擇素材照片 (4-50張)</span>
+                    </label>
+                    <input type="file" id="tileImagesInput" accept="image/*" multiple>
+                    <div id="tileImagesCount" class="status-text">尚未選擇照片</div>
+                </div>
+
+                <div class="settings-group">
+                    <label>
+                        方塊大小 (Tile Size): <span id="tileSizeValue">20</span>px
+                        <input type="range" id="tileSize" min="5" max="50" value="20">
+                    </label>
+                    <label>
+                        主要圖片透明度 (Overlay Opacity): <span id="opacityValue">0.7</span>
+                        <input type="range" id="opacity" min="0" max="1" step="0.05" value="0.7">
+                    </label>
+                </div>
+
+                <button id="generateBtn" disabled>開始製作 (Generate)</button>
+            </div>
+
+            <div class="canvas-section">
+                <canvas id="montageCanvas"></canvas>
+                <div id="loadingIndicator" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Processing...</p>
+                </div>
+                <div class="actions">
+                    <button id="downloadBtn" class="secondary-btn hidden">下載圖片 (Download)</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
